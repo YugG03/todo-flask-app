@@ -146,17 +146,18 @@
             </td>
             <td class="actions">
                 {% if task.status != "completed" %}
-                <form method="post" action="/api/tasks/{{ task.id }}?_method=PUT">
-                    <button class="btn btn-complete" disabled>
-                        Complete
-                    </button>
-                </form>
-                {% endif %}
-                <form method="post" action="/api/tasks/{{ task.id }}?_method=DELETE">
-                    <button class="btn btn-delete" disabled>
-                        Delete
-                    </button>
-                </form>
+		<form method="post" action="/complete-task/{{ task.id }}">
+		    <button class="btn btn-complete">
+			        Complete
+		    </button>
+		</form>
+		{% endif %}	
+
+		<form method="post" action="/delete-task/{{ task.id }}">
+    			<button class="btn btn-delete">
+		        	Delete
+		    	</button>
+		</form>
             </td>
         </tr>
         {% endfor %}
