@@ -181,7 +181,35 @@ def delete_task_api(task_id):
         logging.error(f"Error deleting task {task_id}: {e}")
         return jsonify({"error": "Internal server error"}), 500
 
+@app.route("/complete-task/<int:task_id>", methods=["POST"])
+def complete_task_page(task_id):
+    task = get_task_by_id(task_id, app.config["DB_NAME"])
 
+    if not task:
+        return "Task not found", 404
+
+    update_task(
+        task_id,
+        task["title"],
+        task["description"],
+        task["due_date"],
+        "completed",
+        app.config["DB_NAME"],
+    )
+
+    return redirect(url_for("tasks_page"))
+
+
+@app.route("/delete-task/<int:task_id>", methods=["POST"])
+def delete_task_page(task_id):
+    task = get_task_by_id(task_id, app.config["DB_NAME"])
+
+    if not task:
+        return "Task not found", 404
+
+    delete_task(task_id, app.config["DB_NAME"])
+
+    return redirect(url_for("tasks_page"))
 # ------------------------
 # APP START
 # ------------------------
