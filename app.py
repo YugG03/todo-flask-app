@@ -18,7 +18,7 @@ app = Flask(__name__)
 # Session management can also be implemented as needed
 # JWT tokens can be integrated for secure API access
 
-app.config["DB_NAME"] = "tasks.db"
+app.config["DB_NAME"] = "/data/tasks.db"
 
 logging.basicConfig(
     level=logging.INFO,
@@ -29,9 +29,9 @@ logging.basicConfig(
 # ------------------------
 # Health Check
 # # ------------------------
-# @app.route("/")
-# def health_check():
-#     return {"status": "OK"}
+@app.route("/health")
+def health_check():
+    return {"status": "OK"}
 
 
 # ------------------------
@@ -215,4 +215,4 @@ def delete_task_page(task_id):
 # ------------------------
 if __name__ == "__main__":
     init_db(app.config["DB_NAME"])
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000)
